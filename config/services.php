@@ -26,6 +26,11 @@ return [
         'key' => env('BREVO_API_KEY'),
     ],
 
+    'gas' => [
+        'url' => env('GAS_MAIL_URL'),
+        'token' => env('GAS_MAIL_TOKEN'),
+    ],
+
     'ses' => [
         'key' => env('AWS_ACCESS_KEY_ID'),
         'secret' => env('AWS_SECRET_ACCESS_KEY'),
