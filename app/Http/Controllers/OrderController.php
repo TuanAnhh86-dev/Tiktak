@@ -142,6 +142,6 @@ class OrderController extends Controller
             $locked->update(['status' => 'cancelled']);
         });
 
-        return redirect()->route('dashboard')->with('status', 'Unpaid order cancelled.');
+        return redirect()->route('dashboard')->with('status', 'Đã hủy đơn hàng chưa thanh toán.');
     }
 }

@@ -50,10 +50,10 @@ class VnpayController extends Controller
         if ($successful && is_string($transactionId) && $transactionId !== '') {
             $result = $this->confirmPayment($order, $transactionId, $ticketQrs, $reservations);
             $message = $result['code'] === '00'
-                ? 'VNPay payment succeeded. The order has been updated.'
-                : 'VNPay reported payment success, but the order needs manual reconciliation. The transaction was recorded.';
+                ? 'Thanh toán VNPay thành công. Đơn vé đã được xác nhận.'
+                : 'VNPay báo thanh toán thành công nhưng cần đối soát thêm. Giao dịch đã được ghi nhận.';
         } else {
-            $message = 'VNPay payment did not succeed or is still processing. Response code: '.($query['vnp_ResponseCode'] ?? 'unknown').'. Check the order status before retrying.';
+            $message = 'Thanh toán VNPay chưa hoàn tất hoặc đang xử lý (mã phản hồi: '.($query['vnp_ResponseCode'] ?? 'unknown').'). Vui lòng kiểm tra trạng thái đơn trước khi thử lại.';
         }
 
         return redirect()->route('payment.show', $order)->with('status', $message);

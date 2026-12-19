@@ -7,71 +7,73 @@
     <title>Đăng ký | Tixtak</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-white text-neutral-950 antialiased">
-    <main class="mx-auto min-h-screen w-full max-w-[532px] px-4 pb-8 pt-2 sm:px-7 sm:pt-3">
-        <a href="{{ route('login') }}" class="relative block h-[53px] w-[162px] overflow-hidden" aria-label="Tixtak">
-            <img src="{{ asset('images/logo.png') }}" alt="Tixtak" class="absolute left-1/2 top-1/2 h-[182px] w-[182px] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain">
+<body class="cinema-canvas cinema-ambient-container flex min-h-screen items-center justify-center px-4 py-8 antialiased">
+    <div aria-hidden="true" class="pointer-events-none absolute -top-28 left-1/2 -z-10 h-96 w-[min(90vw,680px)] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,var(--accent-primary-glow),transparent_68%)] opacity-60 blur-3xl"></div>
+
+    <main class="cinema-surface w-full max-w-[480px] rounded-3xl p-6 shadow-2xl shadow-black/70 sm:p-8">
+        <a href="{{ route('login') }}" class="relative block h-[48px] w-[150px] overflow-hidden" aria-label="Tixtak">
+            <img src="{{ asset('images/logo_web.png') }}" alt="Tixtak" class="absolute left-1/2 top-1/2 h-[168px] w-[168px] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain">
         </a>
 
-        <section class="mt-4 sm:mt-5">
+        <section class="mt-5">
             @if ($pendingRegistration)
-                <h1 class="text-[21px] font-medium leading-tight tracking-[-0.03em] sm:text-[24px]">Xác minh Gmail của bạn</h1>
-                <p class="mt-3 break-all text-[13px] text-neutral-700">
+                <h1 class="text-2xl font-bold tracking-tight text-[#F5F7FA]">Xác minh Gmail của bạn</h1>
+                <p class="mt-2 break-all text-sm text-[#9CA3AF]">
                     {{ $pendingRegistration['email'] }}
-                    <a href="{{ route('register', ['edit' => 1]) }}" class="ml-1 text-neutral-500 underline underline-offset-2">Sửa</a>
+                    <a href="{{ route('register', ['edit' => 1]) }}" class="ml-1.5 text-[color:var(--accent-amber)] underline underline-offset-2">Sửa</a>
                 </p>
             @else
-                <h1 class="text-[21px] font-medium leading-tight tracking-[-0.03em] sm:text-[24px]">Tạo tài khoản Tixtak</h1>
-                <p class="mt-3 text-[13px] leading-5 text-neutral-700">Nhập thông tin, xác minh Gmail rồi tạo mật khẩu.</p>
+                <h1 class="text-2xl font-bold tracking-tight text-[#F5F7FA]">Tạo tài khoản Tixtak</h1>
+                <p class="mt-2 text-sm text-[#9CA3AF]">Nhập thông tin, xác minh Gmail rồi tạo mật khẩu.</p>
             @endif
 
             @if (session('status'))
-                <p class="mt-4 rounded-lg bg-green-50 px-3 py-2 text-[11px] text-green-800" role="status">{{ session('status') }}</p>
+                <p class="mt-4 rounded-xl border border-emerald-400/20 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-200" role="status">{{ session('status') }}</p>
             @endif
 
             @if ($pendingRegistration)
-                <form method="POST" action="{{ route('register.verify') }}" class="mt-6 space-y-3">
+                <form method="POST" action="{{ route('register.verify') }}" class="mt-6 space-y-3.5">
                     @csrf
                     <div>
                         <label for="code" class="sr-only">Mã OTP 8 chữ số</label>
-                        <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" required autofocus placeholder="Mã 8 chữ số*" value="{{ old('code') }}" class="block h-[50px] w-full rounded-lg border border-neutral-400 bg-white px-[14px] text-[13px] outline-none placeholder:text-neutral-500 focus:border-neutral-950 focus:ring-1 focus:ring-neutral-950">
-                        @error('code')<p class="mt-1 text-[10px] text-red-700">{{ $message }}</p>@enderror
+                        <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" required autofocus placeholder="Mã 8 chữ số*" value="{{ old('code') }}" class="cinema-input h-[50px] px-4 text-sm tracking-widest">
+                        @error('code')<p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>@enderror
                     </div>
                     <div>
                         <label for="password" class="sr-only">Mật khẩu</label>
-                        <input id="password" name="password" type="password" autocomplete="new-password" minlength="6" required placeholder="Mật khẩu (ít nhất 6 ký tự)*" class="block h-[50px] w-full rounded-lg border border-neutral-400 bg-white px-[14px] text-[13px] outline-none placeholder:text-neutral-500 focus:border-neutral-950 focus:ring-1 focus:ring-neutral-950">
-                        @error('password')<p class="mt-1 text-[10px] text-red-700">{{ $message }}</p>@enderror
+                        <input id="password" name="password" type="password" autocomplete="new-password" minlength="6" required placeholder="Mật khẩu (ít nhất 6 ký tự)*" class="cinema-input h-[50px] px-4 text-sm">
+                        @error('password')<p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>@enderror
                     </div>
                     <div>
                         <label for="password_confirmation" class="sr-only">Xác nhận mật khẩu</label>
-                        <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" minlength="6" required placeholder="Xác nhận mật khẩu*" class="block h-[50px] w-full rounded-lg border border-neutral-400 bg-white px-[14px] text-[13px] outline-none placeholder:text-neutral-500 focus:border-neutral-950 focus:ring-1 focus:ring-neutral-950">
+                        <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" minlength="6" required placeholder="Xác nhận mật khẩu*" class="cinema-input h-[50px] px-4 text-sm">
                     </div>
-                    <button type="submit" class="mt-3 flex h-[41px] w-full items-center justify-center rounded-full bg-neutral-950 px-5 text-[11px] font-semibold text-white hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950">Xác nhận và tạo tài khoản</button>
+                    <button type="submit" class="cinema-btn-primary mt-2 flex h-11 w-full items-center justify-center rounded-full px-5 text-sm font-bold">Xác nhận và tạo tài khoản</button>
                 </form>
                 <form method="POST" action="{{ route('register.send-code') }}" class="mt-3 flex justify-end">
                     @csrf
                     <input type="hidden" name="name" value="{{ $pendingRegistration['name'] }}">
                     <input type="hidden" name="email" value="{{ $pendingRegistration['email'] }}">
-                    <button type="submit" class="text-[11px] text-neutral-600 underline underline-offset-2 hover:text-neutral-950">Gửi lại mã</button>
+                    <button type="submit" class="text-xs text-[#9CA3AF] underline underline-offset-2 hover:text-[#F5F7FA]">Gửi lại mã</button>
                 </form>
             @else
-                <form method="POST" action="{{ route('register.send-code') }}" class="mt-6 space-y-3">
+                <form method="POST" action="{{ route('register.send-code') }}" class="mt-6 space-y-3.5">
                     @csrf
                     <div>
                         <label for="name" class="sr-only">Họ và tên</label>
-                        <input id="name" name="name" type="text" autocomplete="name" required maxlength="255" placeholder="Họ và tên*" value="{{ old('name') }}" class="block h-[50px] w-full rounded-lg border border-neutral-400 bg-white px-[14px] text-[13px] outline-none placeholder:text-neutral-500 focus:border-neutral-950 focus:ring-1 focus:ring-neutral-950">
-                        @error('name')<p class="mt-1 text-[10px] text-red-700">{{ $message }}</p>@enderror
+                        <input id="name" name="name" type="text" autocomplete="name" required maxlength="255" placeholder="Họ và tên*" value="{{ old('name') }}" class="cinema-input h-[50px] px-4 text-sm">
+                        @error('name')<p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>@enderror
                     </div>
                     <div>
                         <label for="email" class="sr-only">Gmail</label>
-                        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="255" placeholder="Gmail*" value="{{ old('email') }}" class="block h-[50px] w-full rounded-lg border border-neutral-400 bg-white px-[14px] text-[13px] outline-none placeholder:text-neutral-500 focus:border-neutral-950 focus:ring-1 focus:ring-neutral-950">
-                        @error('email')<p class="mt-1 text-[10px] text-red-700">{{ $message }}</p>@enderror
+                        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="255" placeholder="Gmail*" value="{{ old('email') }}" class="cinema-input h-[50px] px-4 text-sm">
+                        @error('email')<p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>@enderror
                     </div>
-                    <button type="submit" class="mt-3 flex h-[41px] w-full items-center justify-center rounded-full bg-neutral-950 px-5 text-[11px] font-semibold text-white hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950">Gửi mã xác minh</button>
+                    <button type="submit" class="cinema-btn-primary mt-2 flex h-11 w-full items-center justify-center rounded-full px-5 text-sm font-bold">Gửi mã xác minh</button>
                 </form>
             @endif
 
-            <p class="mt-6 text-[11px] text-neutral-700">Đã có tài khoản? <a href="{{ route('login') }}" class="font-semibold text-neutral-950 underline underline-offset-2">Đăng nhập</a></p>
+            <p class="mt-6 text-center text-xs text-[#9CA3AF]">Đã có tài khoản? <a href="{{ route('login') }}" class="font-semibold text-[color:var(--accent-amber)] underline underline-offset-2 hover:text-amber-300">Đăng nhập</a></p>
         </section>
     </main>
 </body>

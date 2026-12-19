@@ -383,8 +383,8 @@ class AdminController extends Controller
         }, attempts: 3);
 
         $message = match ($newStatus) {
-            'confirmed' => 'Payment recorded for this order.',
-            'cancelled' => 'Unpaid order cancelled.',
+            'confirmed' => 'Đã ghi nhận thanh toán và phát hành mã QR cho đơn vé.',
+            'cancelled' => 'Đã hủy đơn vé chưa thanh toán.',
         };
 
         return back()->with('status', $message);
