@@ -86,11 +86,12 @@ class AuthController extends Controller
 
         try {
             $this->sendOtp($email, 'password-reset');
-        } catch (Throwable) {
+        } catch (Throwable $e) {
+            report($e);
             Cache::forget($this->otpCacheKey('password-reset', $email));
 
             return back()
-                ->withErrors(['email' => 'Không gửi được mã. Hãy kiểm tra cấu hình Gmail SMTP trong .env.'])
+                ->withErrors(['email' => 'Không gửi được mã xác minh. Hãy kiểm tra cấu hình gửi email.'])
                 ->withInput();
         }
 
@@ -159,11 +160,12 @@ class AuthController extends Controller
 
         try {
             $this->sendOtp($email, 'registration');
-        } catch (Throwable) {
+        } catch (Throwable $e) {
+            report($e);
             Cache::forget($this->otpCacheKey('registration', $email));
 
             return back()
-                ->withErrors(['email' => 'Không gửi được mã. Hãy kiểm tra cấu hình Gmail SMTP trong .env.'])
+                ->withErrors(['email' => 'Không gửi được mã xác minh. Hãy kiểm tra cấu hình gửi email.'])
                 ->withInput();
         }
 
