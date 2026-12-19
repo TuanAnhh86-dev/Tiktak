@@ -301,7 +301,7 @@
                                 if (Number(output.textContent) > available) output.textContent = available;
                                 row.querySelector('[data-stock-label]').textContent = available ? `Còn ${available} vé` : 'Hết vé';
                                 row.querySelector('[data-stock-label]').className = `mt-1 text-xs ${available ? 'text-amber-200' : 'font-semibold text-rose-300'}`;
-                                row.querySelector('[data-ticket-step="1"]').disabled = available === 0 || Number(output.textContent) >= available;
+                                row.querySelector('[data-ticket-step="1"]').disabled = available === 0 || Number(output.textContent) >= Math.min(10, available);
                                 row.querySelector('[data-ticket-step="-1"]').disabled = Number(output.textContent) === 0;
                             }
                             updateTotals();

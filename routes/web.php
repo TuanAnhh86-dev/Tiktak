@@ -52,7 +52,8 @@ Route::get('/dashboard', function () {
 
 Route::get('/select-ticket/{event:slug}', function (Event $event) {
     $event->load('ticketTypes');
-    $introductionImages = collect(File::files(public_path('images/events')))
+    $eventImagesDir = public_path('images/events');
+    $introductionImages = collect(File::isDirectory($eventImagesDir) ? File::files($eventImagesDir) : [])
         ->filter(function ($file) use ($event) {
             $filename = pathinfo($file->getFilename(), PATHINFO_FILENAME);
             $extension = strtolower($file->getExtension());
@@ -78,8 +79,9 @@ Route::get('/select-ticket/{event:slug}', function (Event $event) {
         'tinh-ha-say-hi-dem-3-26590' => 'say-hi',
     ];
     $mapKey = $mapKeys[$event->slug] ?? null;
-    $seatMapImage = $mapKey
-        ? collect(File::files(public_path('images/map')))
+    $mapDir = public_path('images/map');
+    $seatMapImage = $mapKey && File::isDirectory($mapDir)
+        ? collect(File::files($mapDir))
             ->first(fn ($file) => strtolower(pathinfo($file->getFilename(), PATHINFO_FILENAME)) === 'sd-'.$mapKey)
         : null;
     $seatMapImage = $seatMapImage ? 'images/map/'.$seatMapImage->getFilename() : null;
@@ -100,7 +102,8 @@ Route::get('/ticket-detail/{event:slug}', function (Event $event, OrderReservati
         'tinh-ha-say-hi-dem-3-26590' => 'say-hi',
     ];
     $mapKey = $mapKeys[$event->slug] ?? null;
-    $mapFile = $mapKey ? collect(File::files(public_path('images/map')))->first(
+    $mapDir = public_path('images/map');
+    $mapFile = $mapKey && File::isDirectory($mapDir) ? collect(File::files($mapDir))->first(
         fn ($file) => strtolower(pathinfo($file->getFilename(), PATHINFO_FILENAME)) === 'sd-'.$mapKey
     ) : null;
     $seatMapImage = $mapFile ? 'images/map/'.$mapFile->getFilename() : null;

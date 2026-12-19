@@ -9,8 +9,10 @@ use Illuminate\Support\Facades\DB;
 
 class PaymentRecoveryService
 {
-    public function __construct(private TicketQrService $ticketQrs)
-    {
+    public function __construct(
+        private TicketQrService $ticketQrs,
+        private OrderReservationService $reservations,
+    ) {
     }
 
     public function recoverRecordedSuccesses(int $userId): void
@@ -52,7 +54,10 @@ class PaymentRecoveryService
 
                 foreach ($items as $item) {
                     $ticket = TicketType::query()->whereKey($item->ticket_type_id)->lockForUpdate()->first();
-                    if (! $ticket || $item->quantity > $ticket->quantity - $ticket->sold) {
+                    $available = $ticket
+                        ? $ticket->quantity - $ticket->sold - $this->reservations->reservedQuantity($ticket->id, $order->id)
+                        : 0;
+                    if (! $ticket || $item->quantity > $available) {
                         return;
                     }
                 }

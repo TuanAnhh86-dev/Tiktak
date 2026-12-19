@@ -85,7 +85,7 @@
                         @endif
                     </div>
 
-                    <div class="group cinema-poster-wrap relative aspect-[16/9] rounded-2xl border border-white/10 shadow-2xl shadow-black/70">
+                    <div class="group cinema-poster-wrap relative aspect-[16/9] w-full min-w-0 rounded-2xl border border-white/10 shadow-2xl shadow-black/70">
                         <img
                             src="{{ asset($heroEvent->cover_image) }}"
                             alt="{{ $heroEvent->title }}"
@@ -250,12 +250,14 @@
                     price: document.querySelector('[data-hero-price]'),
                     cta: document.querySelector('[data-hero-cta]'),
                 };
+                let switchTimer = null;
                 heroSwitches.forEach((button) => {
                     button.addEventListener('click', () => {
                         heroSwitches.forEach((item) => item.classList.toggle('is-active', item === button));
                         heroAmbient.style.opacity = '0.08';
                         heroPoster.style.opacity = '0.5';
-                        window.setTimeout(() => {
+                        window.clearTimeout(switchTimer);
+                        switchTimer = window.setTimeout(() => {
                             heroAmbient.src = button.dataset.poster;
                             heroPoster.src = button.dataset.poster;
                             heroPoster.alt = button.dataset.title;

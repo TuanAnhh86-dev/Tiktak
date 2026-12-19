@@ -19,6 +19,10 @@ class VnpayController extends Controller
     public function start(Request $request, Order $order, OrderReservationService $reservations, VnpayService $vnpay): RedirectResponse
     {
         abort_unless((int) $order->user_id === (int) $request->user()->id || $request->user()->isAdmin(), 403);
+        if (! $vnpay->isConfigured()) {
+            return redirect()->route('payment.show', $order)
+                ->with('status', 'Cổng thanh toán VNPay chưa được cấu hình. Vui lòng liên hệ quản trị viên.');
+        }
         $reservations->expirePendingOrders();
         $order->refresh();
         abort_unless($order->status === 'pending' && $order->expires_at?->isFuture(), 422, 'Order expired or is no longer payable.');

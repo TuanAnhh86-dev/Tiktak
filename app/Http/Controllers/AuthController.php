@@ -72,10 +72,11 @@ class AuthController extends Controller
 
     public function sendPasswordResetCode(Request $request): RedirectResponse
     {
+        $request->merge(['email' => mb_strtolower(trim((string) $request->input('email')))]);
         $validated = $request->validate([
             'email' => ['required', 'email'],
         ]);
-        $email = mb_strtolower($validated['email']);
+        $email = $validated['email'];
         $user = User::where('email', $email)->first();
 
         if (! $user) {
@@ -152,11 +153,12 @@ class AuthController extends Controller
 
     public function sendRegistrationCode(Request $request): RedirectResponse
     {
+        $request->merge(['email' => mb_strtolower(trim((string) $request->input('email')))]);
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
         ]);
-        $email = mb_strtolower($validated['email']);
+        $email = $validated['email'];
 
         try {
             $this->sendOtp($email, 'registration');

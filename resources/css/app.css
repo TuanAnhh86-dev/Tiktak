@@ -33,10 +33,19 @@
 }
 
 @layer base {
+    html {
+        color-scheme: dark;
+    }
+
     html,
     body {
         background-color: var(--bg-canvas);
         color: var(--text-primary);
+    }
+
+    select option {
+        background-color: #171923;
+        color: #F5F7FA;
     }
 
     input[type='search'],
