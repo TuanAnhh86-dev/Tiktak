@@ -14,7 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->trustProxies(at: env('VERCEL') ? '*' : ['127.0.0.1', '::1']);
+        $middleware->trustProxies(at: env('VERCEL') || env('RAILWAY_ENVIRONMENT') ? '*' : ['127.0.0.1', '::1']);
         $middleware->alias(['admin' => EnsureUserIsAdmin::class]);
     })
     ->withSchedule(function (Schedule $schedule): void {
